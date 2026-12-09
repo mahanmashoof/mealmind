@@ -7,7 +7,8 @@
     "logIn": "Log in",
     "logOut": "Log out",
     "importPhoto": "Import from photo",
-    "shoppingList": "Shopping List"
+    "shoppingList": "Shopping List",
+    "fridge": "Fridge"
   },
   "home": {
     "title": "Recipes",
@@ -131,5 +132,20 @@
     "yes": "Yes",
     "cancel": "Cancel",
     "goToPlan": "Go to weekly plan"
+  },
+    "fridge": {
+    "title": "What's in your fridge?",
+    "instructions": "Take a photo of your fridge or pantry, and we'll find recipes you can make.",
+    "identifyButton": "Identify ingredients",
+    "identifying": "Looking...",
+    "errorIdentify": "Couldn't identify ingredients. Try a clearer photo.",
+    "confirmInstructions": "Here's what we found — add, remove, or fix anything before continuing.",
+    "addItemPlaceholder": "Add an ingredient...",
+    "add": "Add",
+    "findRecipes": "Find recipes",
+    "matchesFound": "Recipes you can make:",
+    "noMatches": "No existing recipes match these ingredients closely.",
+    "createNew": "Create a new recipe with these",
+    "startOver": "Start over"
   }
 }

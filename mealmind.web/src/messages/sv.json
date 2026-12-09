@@ -7,7 +7,8 @@
     "logIn": "Logga in",
     "logOut": "Logga ut",
     "importPhoto": "Importera från foto",
-    "shoppingList": "Inköpslista"
+    "shoppingList": "Inköpslista",
+    "fridge": "Kylskåp"
   },
   "home": {
     "title": "Recept",
@@ -131,5 +132,20 @@
     "yes": "Ja",
     "cancel": "Avbryt",
     "goToPlan": "Ga till veckans plan"
+  },
+  "fridge": {
+    "title": "Vad finns i ditt kylskåp?",
+    "instructions": "Ta ett foto på ditt kylskåp eller skafferi, så hittar vi recept du kan laga.",
+    "identifyButton": "Identifiera ingredienser",
+    "identifying": "Tittar...",
+    "errorIdentify": "Kunde inte identifiera ingredienser. Prova ett tydligare foto.",
+    "confirmInstructions": "Här är vad vi hittade — lägg till, ta bort eller ändra innan du fortsätter.",
+    "addItemPlaceholder": "Lägg till en ingrediens...",
+    "add": "Lägg till",
+    "findRecipes": "Hitta recept",
+    "matchesFound": "Recept du kan laga:",
+    "noMatches": "Inga befintliga recept matchar dessa ingredienser.",
+    "createNew": "Skapa ett nytt recept med dessa",
+    "startOver": "Börja om"
   }
 }

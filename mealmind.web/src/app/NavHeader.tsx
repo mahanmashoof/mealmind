@@ -15,6 +15,7 @@ import {
   CirclePlus,
   ImageUp,
   ShoppingCart,
+  Refrigerator,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { useTheme } from "@/lib/theme-context";
@@ -59,6 +60,11 @@ export default function NavHeader() {
           {token && (
             <Link href="/recipes/import" className="flex items-center gap-1">
               <ImageUp size={16} /> {t("importPhoto")}
+            </Link>
+          )}
+          {token && (
+            <Link href="/fridge" className="flex items-center gap-1">
+              <Refrigerator size={16} /> {t("fridge")}
             </Link>
           )}
           {token && (
@@ -152,6 +158,15 @@ export default function NavHeader() {
               className="flex items-center gap-2"
             >
               <Sparkles size={16} /> {t("askAi")}
+            </Link>
+          )}
+          {token && (
+            <Link
+              href="/fridge"
+              onClick={closeMenu}
+              className="flex items-center gap-1"
+            >
+              <Refrigerator size={16} /> {t("fridge")}
             </Link>
           )}
           {token && (

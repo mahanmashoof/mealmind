@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { buttonPrimary } from "@/lib/styles";
 import { generateRecipeFromAi } from "@/lib/api/recipes";
 import { useTranslations } from "next-intl";
 
 export default function AiGeneratePage() {
-  const [prompt, setPrompt] = useState("");
+  const searchParams = useSearchParams();
+  const [prompt, setPrompt] = useState(searchParams.get("prompt") ?? "");
   const [loading, setLoading] = useState(false);
   const { authFetch } = useAuth();
   const router = useRouter();

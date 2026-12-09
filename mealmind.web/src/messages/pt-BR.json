@@ -7,7 +7,8 @@
     "logIn": "Entrar",
     "logOut": "Sair",
     "importPhoto": "Importar de foto",
-    "shoppingList": "Lista de Compras"
+    "shoppingList": "Lista de Compras",
+    "fridge": "Geladeira"
   },
   "home": {
     "title": "Receitas",
@@ -131,5 +132,20 @@
     "yes": "Sim",
     "cancel": "Cancelar",
     "goToPlan": "Ir para o plano semanal"
+  },
+    "fridge": {
+    "title": "O que tem na sua geladeira?",
+    "instructions": "Tire uma foto da sua geladeira ou despensa, e encontraremos receitas que você pode fazer.",
+    "identifyButton": "Identificar ingredientes",
+    "identifying": "Procurando...",
+    "errorIdentify": "Não foi possível identificar os ingredientes. Tente uma foto mais nítida.",
+    "confirmInstructions": "Aqui está o que encontramos — adicione, remova ou corrija antes de continuar.",
+    "addItemPlaceholder": "Adicionar um ingrediente...",
+    "add": "Adicionar",
+    "findRecipes": "Encontrar receitas",
+    "matchesFound": "Receitas que você pode fazer:",
+    "noMatches": "Nenhuma receita existente corresponde bem a esses ingredientes.",
+    "createNew": "Criar uma nova receita com estes",
+    "startOver": "Recomeçar"
   }
 }
