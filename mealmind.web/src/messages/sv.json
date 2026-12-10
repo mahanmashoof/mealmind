@@ -116,7 +116,9 @@
     "title": "Importera recept från foto",
     "importing": "Läser receptet...",
     "importButton": "Importera",
-    "errorImport": "Kunde inte läsa ett recept från bilden. Prova ett tydligare foto."
+    "errorImport": "Kunde inte läsa ett recept från bilden. Prova ett tydligare foto.",
+    "takePhoto": "Ta foto",
+    "chooseImage": "Välj bild"
   },
   "reminders": {
     "title": "Påminnelser",
@@ -146,6 +148,8 @@
     "matchesFound": "Recept du kan laga:",
     "noMatches": "Inga befintliga recept matchar dessa ingredienser.",
     "createNew": "Skapa ett nytt recept med dessa",
-    "startOver": "Börja om"
+    "startOver": "Börja om",
+    "takePhoto": "Ta foto",
+    "chooseImage": "Välj bild"
   }
 }

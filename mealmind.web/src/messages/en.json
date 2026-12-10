@@ -116,7 +116,9 @@
     "title": "Import Recipe from Photo",
     "importing": "Reading recipe...",
     "importButton": "Import",
-    "errorImport": "Couldn't read a recipe from that image. Try a clearer photo."
+    "errorImport": "Couldn't read a recipe from that image. Try a clearer photo.",
+    "takePhoto": "Take photo",
+    "chooseImage": "Choose image"
   },
   "reminders": {
     "title": "Reminders",
@@ -146,6 +148,8 @@
     "matchesFound": "Recipes you can make:",
     "noMatches": "No existing recipes match these ingredients closely.",
     "createNew": "Create a new recipe with these",
-    "startOver": "Start over"
+    "startOver": "Start over",
+    "takePhoto": "Take photo",
+    "chooseImage": "Choose image"
   }
 }

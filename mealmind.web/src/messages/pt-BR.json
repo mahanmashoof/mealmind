@@ -116,7 +116,9 @@
     "title": "Importar Receita de Foto",
     "importing": "Lendo a receita...",
     "importButton": "Importar",
-    "errorImport": "Não foi possível ler uma receita nessa imagem. Tente uma foto mais nítida."
+    "errorImport": "Não foi possível ler uma receita nessa imagem. Tente uma foto mais nítida.",
+    "takePhoto": "Tirar foto",
+    "chooseImage": "Escolher imagem"
   },
   "reminders": {
     "title": "Lembretes",
@@ -146,6 +148,8 @@
     "matchesFound": "Receitas que você pode fazer:",
     "noMatches": "Nenhuma receita existente corresponde bem a esses ingredientes.",
     "createNew": "Criar uma nova receita com estes",
-    "startOver": "Recomeçar"
+    "startOver": "Recomeçar",
+    "takePhoto": "Tirar foto",
+    "chooseImage": "Escolher imagem"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
@@ -8,12 +8,12 @@ import { useTranslations } from "next-intl";
 import { listRecipes } from "@/lib/api/recipes";
 import { buttonPrimary, buttonGhost } from "@/lib/styles";
 import { Recipe } from "@/types/recipe";
-import { Trash2 } from "lucide-react";
+import { Trash2, Camera, Image as ImageIcon, X } from "lucide-react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const STORAGE_KEY = "mealmind_fridge_ingredients";
 
 export default function FridgePage() {
-  const STORAGE_KEY = "mealmind_fridge_ingredients";
   const [files, setFiles] = useState<File[]>([]);
   const [ingredients, setIngredients] = useState<string[] | null>(null);
   const [newItem, setNewItem] = useState("");
@@ -23,6 +23,17 @@ export default function FridgePage() {
   const { token, logout } = useAuth();
   const router = useRouter();
   const t = useTranslations("fridge");
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
+
+  function updateIngredients(next: string[] | null) {
+    setIngredients(next);
+    if (next) {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } else {
+      sessionStorage.removeItem(STORAGE_KEY);
+    }
+  }
 
   useEffect(() => {
     const stored = sessionStorage.getItem(STORAGE_KEY);
@@ -32,16 +43,13 @@ export default function FridgePage() {
   }, []);
 
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    setFiles(Array.from(e.target.files ?? []));
+    const selected = Array.from(e.target.files ?? []);
+    setFiles((prev) => [...prev, ...selected]);
+    e.target.value = "";
   }
 
-  function updateIngredients(next: string[] | null) {
-    setIngredients(next);
-    if (next) {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } else {
-      sessionStorage.removeItem(STORAGE_KEY);
-    }
+  function removeFile(i: number) {
+    setFiles((prev) => prev.filter((_, idx) => idx !== i));
   }
 
   async function identify() {
@@ -74,8 +82,7 @@ export default function FridgePage() {
   }
 
   function removeIngredient(i: number) {
-    if (!ingredients) return;
-    updateIngredients(ingredients.filter((_, idx) => idx !== i));
+    updateIngredients(ingredients!.filter((_, idx) => idx !== i));
   }
 
   function addIngredient() {
@@ -132,25 +139,64 @@ export default function FridgePage() {
         <div className="flex flex-col gap-3">
           <p className="text-sm text-ink/60">{t("instructions")}</p>
           {error && <p className="text-red-600 text-sm">{error}</p>}
+
           <input
+            ref={cameraInputRef}
             type="file"
             accept="image/*"
             capture="environment"
             multiple
+            hidden
             onChange={handleFileChange}
           />
+          <input
+            ref={galleryInputRef}
+            type="file"
+            accept="image/*"
+            multiple
+            hidden
+            onChange={handleFileChange}
+          />
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => cameraInputRef.current?.click()}
+              className={`${buttonGhost} flex items-center gap-1`}
+            >
+              <Camera size={16} /> {t("takePhoto")}
+            </button>
+            <button
+              type="button"
+              onClick={() => galleryInputRef.current?.click()}
+              className={`${buttonGhost} flex items-center gap-1`}
+            >
+              <ImageIcon size={16} /> {t("chooseImage")}
+            </button>
+          </div>
+
           {files.length > 0 && (
             <div className="flex gap-2 flex-wrap">
               {files.map((f, i) => (
-                <img
-                  key={i}
-                  src={URL.createObjectURL(f)}
-                  alt=""
-                  className="w-20 h-20 object-cover rounded border border-stone"
-                />
+                <div key={i} className="relative">
+                  <img
+                    src={URL.createObjectURL(f)}
+                    alt=""
+                    className="w-20 h-20 object-cover rounded border border-stone"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeFile(i)}
+                    className="absolute -top-1 -right-1 bg-ink text-parchment rounded-full p-0.5"
+                    aria-label="Remove"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
               ))}
             </div>
           )}
+
           <button
             onClick={identify}
             disabled={files.length === 0 || loading}
@@ -163,7 +209,15 @@ export default function FridgePage() {
 
       {ingredients && !matches && (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-ink/60">{t("confirmInstructions")}</p>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-ink/60">{t("confirmInstructions")}</p>
+            <button
+              onClick={startOver}
+              className="text-xs text-ink/40 hover:text-red-600 shrink-0 ml-2"
+            >
+              {t("startOver")}
+            </button>
+          </div>
           <ul className="flex flex-col gap-2">
             {ingredients.map((item, i) => (
               <li
@@ -221,12 +275,6 @@ export default function FridgePage() {
           )}
           <button onClick={createNewRecipe} className={buttonPrimary}>
             {t("createNew")}
-          </button>
-          <button
-            onClick={startOver}
-            className="text-xs text-ink/40 hover:text-red-600"
-          >
-            {t("startOver")}
           </button>
         </div>
       )}
