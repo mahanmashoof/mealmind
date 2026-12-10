@@ -96,7 +96,7 @@ export default function NavHeader() {
               <span className="text-parchment/60 text-xs">{email}</span>
               <button
                 onClick={logout}
-                className="text-butter flex items-center gap-1"
+                className="text-butter flex items-center gap-1 cursor-pointer"
               >
                 <LogOut size={16} /> {t("logOut")}
               </button>
@@ -104,7 +104,7 @@ export default function NavHeader() {
           ) : (
             <button
               onClick={signIn}
-              className="text-butter flex items-center gap-1"
+              className="text-butter flex items-center gap-1 cursor-pointer"
             >
               <LogIn size={16} /> {t("logIn")}
             </button>

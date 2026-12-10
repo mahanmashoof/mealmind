@@ -135,6 +135,7 @@ export default function FridgePage() {
           <input
             type="file"
             accept="image/*"
+            capture="environment"
             multiple
             onChange={handleFileChange}
           />

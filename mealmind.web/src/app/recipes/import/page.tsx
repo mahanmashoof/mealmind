@@ -62,6 +62,7 @@ export default function ImportRecipePage() {
         <input
           type="file"
           accept="image/*"
+          capture="environment"
           multiple
           onChange={handleFileChange}
         />
