@@ -12,16 +12,17 @@ import {
   SunMedium,
   Menu,
   X,
-  CirclePlus,
-  ImageUp,
   ShoppingCart,
   Refrigerator,
+  Pencil,
+  ImageUp,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { useTheme } from "@/lib/theme-context";
 import { useTranslations } from "next-intl";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useGoogleLogin } from "@/lib/useGoogleLogin";
+import NewRecipeMenu from "./NewRecipeMenu";
 
 export default function NavHeader() {
   const t = useTranslations("nav");
@@ -48,20 +49,7 @@ export default function NavHeader() {
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-4 text-sm">
-          {token && (
-            <Link
-              href="/recipes/new"
-              onClick={closeMenu}
-              className="flex items-center gap-1"
-            >
-              <CirclePlus size={16} /> {t("newRecipe")}
-            </Link>
-          )}
-          {token && (
-            <Link href="/recipes/import" className="flex items-center gap-1">
-              <ImageUp size={16} /> {t("importPhoto")}
-            </Link>
-          )}
+          {token && <NewRecipeMenu />}
           {token && (
             <Link href="/fridge" className="flex items-center gap-1">
               <Refrigerator size={16} /> {t("fridge")}
@@ -70,14 +58,6 @@ export default function NavHeader() {
           {token && (
             <Link href="/plan" className="flex items-center gap-1">
               <CalendarDays size={16} /> {t("plan")}
-            </Link>
-          )}
-          {token && (
-            <Link
-              href="/recipes/ai-generate"
-              className="flex items-center gap-1"
-            >
-              <Sparkles size={16} /> {t("askAi")}
             </Link>
           )}
           {token && (
@@ -125,22 +105,32 @@ export default function NavHeader() {
       {open && (
         <nav className="md:hidden flex flex-col gap-3 pt-4 pb-1 text-sm animate-fade-in">
           {token && (
-            <Link
-              href="/recipes/new"
-              onClick={closeMenu}
-              className="flex items-center gap-2"
-            >
-              <CirclePlus size={16} /> {t("newRecipe")}
-            </Link>
-          )}
-          {token && (
-            <Link
-              href="/recipes/import"
-              onClick={closeMenu}
-              className="flex items-center gap-2"
-            >
-              <ImageUp size={16} /> {t("importPhoto")}
-            </Link>
+            <div className="flex flex-col gap-2">
+              <span className="text-parchment/50 text-xs uppercase tracking-wide">
+                {t("newRecipe")}
+              </span>
+              <Link
+                href="/recipes/new"
+                onClick={closeMenu}
+                className="flex items-center gap-2 pl-2"
+              >
+                <Pencil size={16} /> {t("newManually")}
+              </Link>
+              <Link
+                href="/recipes/import"
+                onClick={closeMenu}
+                className="flex items-center gap-2 pl-2"
+              >
+                <ImageUp size={16} /> {t("newFromPhoto")}
+              </Link>
+              <Link
+                href="/recipes/ai-generate"
+                onClick={closeMenu}
+                className="flex items-center gap-2 pl-2"
+              >
+                <Sparkles size={16} /> {t("newWithAi")}
+              </Link>
+            </div>
           )}
           {token && (
             <Link
@@ -149,15 +139,6 @@ export default function NavHeader() {
               className="flex items-center gap-2"
             >
               <CalendarDays size={16} /> {t("plan")}
-            </Link>
-          )}
-          {token && (
-            <Link
-              href="/recipes/ai-generate"
-              onClick={closeMenu}
-              className="flex items-center gap-2"
-            >
-              <Sparkles size={16} /> {t("askAi")}
             </Link>
           )}
           {token && (

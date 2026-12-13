@@ -8,7 +8,10 @@
     "logOut": "Log out",
     "importPhoto": "Import from photo",
     "shoppingList": "Shopping List",
-    "fridge": "Fridge"
+    "fridge": "Fridge",
+    "newManually": "Add manually",
+    "newFromPhoto": "Import from photo",
+    "newWithAi": "Generate with AI"
   },
   "home": {
     "title": "Recipes",

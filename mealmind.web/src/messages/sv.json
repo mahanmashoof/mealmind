@@ -8,7 +8,10 @@
     "logOut": "Logga ut",
     "importPhoto": "Importera från foto",
     "shoppingList": "Inköpslista",
-    "fridge": "Kylskåp"
+    "fridge": "Kylskåp",
+    "newManually": "Lägg till manuellt",
+    "newFromPhoto": "Importera från foto",
+    "newWithAi": "Skapa med AI"
   },
   "home": {
     "title": "Recept",

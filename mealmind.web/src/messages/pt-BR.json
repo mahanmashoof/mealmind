@@ -8,7 +8,10 @@
     "logOut": "Sair",
     "importPhoto": "Importar de foto",
     "shoppingList": "Lista de Compras",
-    "fridge": "Geladeira"
+    "fridge": "Geladeira",
+    "newManually": "Adicionar manualmente",
+    "newFromPhoto": "Importar de foto",
+    "newWithAi": "Gerar com IA"
   },
   "home": {
     "title": "Receitas",
