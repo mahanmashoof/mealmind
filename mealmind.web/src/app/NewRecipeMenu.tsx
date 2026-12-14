@@ -3,7 +3,13 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { CirclePlus, Pencil, ImageUp, Sparkles } from "lucide-react";
+import {
+  CirclePlus,
+  Pencil,
+  ImageUp,
+  Sparkles,
+  Link as LinkIcon,
+} from "lucide-react";
 
 export default function NewRecipeMenu() {
   const [open, setOpen] = useState(false);
@@ -55,6 +61,15 @@ export default function NewRecipeMenu() {
               className="flex items-center gap-2 px-3 py-2 hover:bg-parchment/10"
             >
               <Sparkles size={14} /> {t("newWithAi")}
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/recipes/import-url"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-3 py-2 hover:bg-parchment/10"
+            >
+              <LinkIcon size={14} /> {t("newFromUrl")}
             </Link>
           </li>
         </ul>

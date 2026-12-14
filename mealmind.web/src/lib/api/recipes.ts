@@ -42,3 +42,10 @@ export function generateRecipeFromAi(authFetch: Fetcher, prompt: string) {
     body: JSON.stringify(prompt),
   });
 }
+
+export function importFromUrl(authFetch: Fetcher, url: string) {
+  return authFetch<Recipe>("/recipes/import-url", {
+    method: "POST",
+    body: JSON.stringify({ url }),
+  });
+}

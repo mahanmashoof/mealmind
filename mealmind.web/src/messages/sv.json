@@ -11,7 +11,8 @@
     "fridge": "Kylskåp",
     "newManually": "Lägg till manuellt",
     "newFromPhoto": "Importera från foto",
-    "newWithAi": "Skapa med AI"
+    "newWithAi": "Skapa med AI",
+    "newFromUrl": "Importera från länk"
   },
   "home": {
     "title": "Recept",
@@ -154,5 +155,12 @@
     "startOver": "Börja om",
     "takePhoto": "Ta foto",
     "chooseImage": "Välj bild"
+  },
+  "importUrl": {
+    "title": "Importera recept från en länk",
+    "instructions": "Klistra in en länk till en receptsida — fungerar bäst på enklare, textbaserade receptsidor.",
+    "importing": "Läser sidan...",
+    "importButton": "Importera",
+    "errorImport": "Kunde inte importera ett recept från den länken. Sidan kan blockera automatiska förfrågningar eller kräva JavaScript."
   }
 }

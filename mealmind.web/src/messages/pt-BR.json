@@ -11,7 +11,8 @@
     "fridge": "Geladeira",
     "newManually": "Adicionar manualmente",
     "newFromPhoto": "Importar de foto",
-    "newWithAi": "Gerar com IA"
+    "newWithAi": "Gerar com IA",
+    "newFromUrl": "Importar de link"
   },
   "home": {
     "title": "Receitas",
@@ -154,5 +155,12 @@
     "startOver": "Recomeçar",
     "takePhoto": "Tirar foto",
     "chooseImage": "Escolher imagem"
+  },
+  "importUrl": {
+    "title": "Importar Receita de um Link",
+    "instructions": "Cole um link para uma página de receita — funciona melhor em sites mais simples, baseados em texto.",
+    "importing": "Lendo a página...",
+    "importButton": "Importar",
+    "errorImport": "Não foi possível importar uma receita desse link. O site pode bloquear requisições automatizadas ou exigir JavaScript."
   }
 }

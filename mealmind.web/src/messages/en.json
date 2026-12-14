@@ -11,7 +11,8 @@
     "fridge": "Fridge",
     "newManually": "Add manually",
     "newFromPhoto": "Import from photo",
-    "newWithAi": "Generate with AI"
+    "newWithAi": "Generate with AI",
+    "newFromUrl": "Import from URL"
   },
   "home": {
     "title": "Recipes",
@@ -154,5 +155,12 @@
     "startOver": "Start over",
     "takePhoto": "Take photo",
     "chooseImage": "Choose image"
+  },
+  "importUrl": {
+    "title": "Import Recipe from a Link",
+    "instructions": "Paste a link to a recipe page — works best on simpler, text-based recipe sites.",
+    "importing": "Reading page...",
+    "importButton": "Import",
+    "errorImport": "Couldn't import a recipe from that link. The site may block automated requests or need JavaScript to load its content."
   }
 }

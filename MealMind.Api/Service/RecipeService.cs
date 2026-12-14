@@ -16,6 +16,7 @@ public interface IRecipeService
     Task<RecipeOpResult> DeleteAsync(int id, string userId);
     Task<Recipe> CreateFromAiAsync(string userPrompt, string userId);
     Task<Recipe> CreateFromImagesAsync(List<IFormFile> images, string userId);
+    Task<Recipe> CreateFromUrlAsync(string url, string userId);
 }
 
 public class RecipeService : IRecipeService
@@ -184,6 +185,70 @@ public class RecipeService : IRecipeService
         if (missingCalories) recipe.Nutrition.Calories = estimate.Calories;
         if (missingProtein) recipe.Nutrition.ProteinGrams = estimate.ProteinGrams;
         if (missingTime) recipe.CookingTimeMinutes = estimate.CookingTimeMinutes;
+    }
+
+    public async Task<Recipe> CreateFromUrlAsync(string url, string userId)
+    {
+        string html;
+        try
+        {
+            using var client = new HttpClient();
+            client.Timeout = TimeSpan.FromSeconds(15);
+            client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (compatible; MealMindBot/1.0)");
+            html = await client.GetStringAsync(url);
+        }
+        catch (Exception)
+        {
+            throw new InvalidOperationException("Couldn't fetch that page. The site may be blocking automated requests.");
+        }
+
+        var text = System.Text.RegularExpressions.Regex.Replace(html, "<script.*?</script>", "", System.Text.RegularExpressions.RegexOptions.Singleline);
+        text = System.Text.RegularExpressions.Regex.Replace(text, "<style.*?</style>", "", System.Text.RegularExpressions.RegexOptions.Singleline);
+        text = System.Text.RegularExpressions.Regex.Replace(text, "<[^>]+>", " ");
+        text = System.Net.WebUtility.HtmlDecode(text);
+        text = System.Text.RegularExpressions.Regex.Replace(text, @"\s+", " ").Trim();
+
+        if (text.Length < 50)
+            throw new InvalidOperationException("Couldn't find readable content on that page.");
+
+        // Cap length — most recipe pages don't need more than this, and it keeps the AI call fast/cheap
+        if (text.Length > 8000) text = text.Substring(0, 8000);
+
+        var schemaExample = new
+        {
+            name = "string",
+            portions = 0,
+            ingredients = new[] { new { name = "string", quantity = 0.0, unit = "string" } },
+            steps = new[] { "string" },
+            nutrition = new { calories = 0, proteinGrams = 0, carbsGrams = 0, fatGrams = 0 }
+        };
+        var schemaJson = System.Text.Json.JsonSerializer.Serialize(schemaExample);
+
+        var prompt =
+            "The following text was extracted from a recipe webpage (may include navigation/ads mixed in — ignore anything that isn't part of the actual recipe). " +
+            "Read it carefully and transcribe the recipe faithfully — do not invent ingredients or steps that aren't shown or implied. " +
+            $"Page text: {text}. " +
+            $"Respond ONLY with JSON matching this exact shape: {schemaJson}";
+
+        var json = await _aiClient.GetJsonCompletionAsync(prompt);
+        var draft = System.Text.Json.JsonSerializer.Deserialize<AiRecipeDraft>(json,
+            new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidOperationException("AI returned invalid recipe data");
+
+        var recipe = new Recipe
+        {
+            Name = draft.Name,
+            Portions = draft.Portions,
+            Ingredients = draft.Ingredients,
+            Steps = draft.Steps,
+            Nutrition = draft.Nutrition,
+            UserId = userId
+        };
+
+        await EnsureRequiredFieldsAsync(recipe);
+        _context.Recipes.Add(recipe);
+        await _context.SaveChangesAsync();
+        return recipe;
     }
 
     private class NutritionEstimate

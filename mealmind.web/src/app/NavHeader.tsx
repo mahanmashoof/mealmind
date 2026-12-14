@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   CalendarDays,
   Sparkles,
-  Bell,
   LogOut,
   LogIn,
   Moon,
@@ -16,6 +15,7 @@ import {
   Refrigerator,
   Pencil,
   ImageUp,
+  Link as LinkIcon,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { useTheme } from "@/lib/theme-context";
@@ -130,6 +130,15 @@ export default function NavHeader() {
               >
                 <Sparkles size={16} /> {t("newWithAi")}
               </Link>
+              <li>
+                <Link
+                  href="/recipes/import-url"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-2 px-3 py-2 hover:bg-parchment/10"
+                >
+                  <LinkIcon size={14} /> {t("newFromUrl")}
+                </Link>
+              </li>
             </div>
           )}
           {token && (

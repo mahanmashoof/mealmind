@@ -114,4 +114,21 @@ public class RecipesController : ControllerBase
         var recipe = await _recipeService.CreateFromImagesAsync(images, CurrentUserId);
         return CreatedAtAction(nameof(GetById), new { id = recipe.Id }, recipe);
     }
+
+    public record ImportUrlRequest(string Url);
+
+    [HttpPost("import-url")]
+    [Authorize]
+    public async Task<IActionResult> ImportFromUrl(ImportUrlRequest request)
+    {
+        try
+        {
+            var recipe = await _recipeService.CreateFromUrlAsync(request.Url, CurrentUserId);
+            return CreatedAtAction(nameof(GetById), new { id = recipe.Id }, recipe);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
 }
