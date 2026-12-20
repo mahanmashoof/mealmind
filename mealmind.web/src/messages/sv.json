@@ -163,5 +163,25 @@
     "importing": "Läser sidan...",
     "importButton": "Importera",
     "errorImport": "Kunde inte importera ett recept från den länken. Sidan kan blockera automatiska förfrågningar eller kräva JavaScript."
+  },
+  "settings": {
+    "title": "Inställningar",
+    "loading": "Laddar...",
+    "defaultPortions": "Standardportioner för planerade måltider",
+    "shoppingDay": "Inköpsdag",
+    "prepDay": "Förberedelsedag",
+    "none": "Ingen",
+    "dietaryPreference": "Kostpreferens",
+    "vegetarianOnly": "Visa endast vegetariska recept",
+    "veganOnly": "Visa endast veganska recept",
+    "avoidAllergens": "Undvik recept som innehåller",
+    "allergen_nuts": "Nötter",
+    "allergen_gluten": "Gluten",
+    "allergen_dairy": "Mejeriprodukter",
+    "allergen_shellfish": "Skaldjur",
+    "allergen_eggs": "Ägg",
+    "allergen_soy": "Soja",
+    "save": "Spara",
+    "saved": "Sparat!"
   }
 }

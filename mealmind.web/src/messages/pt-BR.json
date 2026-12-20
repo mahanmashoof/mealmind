@@ -163,5 +163,25 @@
     "importing": "Lendo a página...",
     "importButton": "Importar",
     "errorImport": "Não foi possível importar uma receita desse link. O site pode bloquear requisições automatizadas ou exigir JavaScript."
+  },
+  "settings": {
+    "title": "Configurações",
+    "loading": "Carregando...",
+    "defaultPortions": "Porções padrão para refeições planejadas",
+    "shoppingDay": "Dia de compras",
+    "prepDay": "Dia de preparo",
+    "none": "Nenhum",
+    "dietaryPreference": "Preferência alimentar",
+    "vegetarianOnly": "Mostrar apenas receitas vegetarianas",
+    "veganOnly": "Mostrar apenas receitas veganas",
+    "avoidAllergens": "Evitar receitas que contenham",
+    "allergen_nuts": "Nozes",
+    "allergen_gluten": "Glúten",
+    "allergen_dairy": "Laticínios",
+    "allergen_shellfish": "Frutos do mar",
+    "allergen_eggs": "Ovos",
+    "allergen_soy": "Soja",
+    "save": "Salvar",
+    "saved": "Salvo!"
   }
 }
