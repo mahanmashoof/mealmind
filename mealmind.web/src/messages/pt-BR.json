@@ -12,7 +12,8 @@
     "newManually": "Adicionar manualmente",
     "newFromPhoto": "Importar de foto",
     "newWithAi": "Gerar com IA",
-    "newFromUrl": "Importar de link"
+    "newFromUrl": "Importar de link",
+    "settings": "configurações"
   },
   "home": {
     "title": "Receitas",
@@ -139,7 +140,7 @@
     "cancel": "Cancelar",
     "goToPlan": "Ir para o plano semanal"
   },
-    "fridge": {
+  "fridge": {
     "title": "O que tem na sua geladeira?",
     "instructions": "Tire uma foto da sua geladeira ou despensa, e encontraremos receitas que você pode fazer.",
     "identifyButton": "Identificar ingredientes",

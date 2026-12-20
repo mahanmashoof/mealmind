@@ -12,7 +12,8 @@
     "newManually": "Lägg till manuellt",
     "newFromPhoto": "Importera från foto",
     "newWithAi": "Skapa med AI",
-    "newFromUrl": "Importera från länk"
+    "newFromUrl": "Importera från länk",
+    "settings": "inställningar"
   },
   "home": {
     "title": "Recept",

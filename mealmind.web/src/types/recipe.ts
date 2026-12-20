@@ -21,4 +21,7 @@ export interface Recipe {
   ingredients: Ingredient[];
   userId: string;
   cookingTimeMinutes: number | null;
+  isVegetarian: boolean;
+  isVegan: boolean;
+  allergens: string[];
 }

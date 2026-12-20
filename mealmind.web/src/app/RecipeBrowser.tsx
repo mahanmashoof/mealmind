@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Search,
   LayoutGrid,
@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useTranslations } from "next-intl";
 import RecipeCard from "./RecipeCard";
 import { Recipe } from "@/types/recipe";
+import { getMySettings } from "@/lib/api/settings";
 
 const PAGE_SIZE = 9;
 const PROTEIN_THRESHOLD = 20; // grams
@@ -22,7 +23,7 @@ const QUICK_THRESHOLD = 30; // minutes
 type SortKey = "name" | "calories" | "portions";
 
 export default function RecipeBrowser({ recipes }: { recipes: Recipe[] }) {
-  const { userId } = useAuth();
+  const { userId, authFetch } = useAuth();
   const t = useTranslations("home");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("name");
@@ -30,11 +31,19 @@ export default function RecipeBrowser({ recipes }: { recipes: Recipe[] }) {
   const [onlyMine, setOnlyMine] = useState(false);
   const [view, setView] = useState<"list" | "grid">("list");
   const [page, setPage] = useState(1);
-
   const [showFilters, setShowFilters] = useState(false);
   const [proteinRich, setProteinRich] = useState(false);
   const [lowCalorie, setLowCalorie] = useState(false);
   const [quick, setQuick] = useState(false);
+  const [dietarySettings, setDietarySettings] = useState<{
+    avoidVegetarianOnly: boolean;
+    avoidVeganOnly: boolean;
+    avoidAllergens: string[];
+  } | null>(null);
+
+  useEffect(() => {
+    if (userId) getMySettings(authFetch).then(setDietarySettings);
+  }, [userId]);
 
   const filtered = useMemo(() => {
     let result = recipes;
@@ -70,6 +79,20 @@ export default function RecipeBrowser({ recipes }: { recipes: Recipe[] }) {
       if (diff === 0) diff = a.name.localeCompare(b.name);
       return desc ? -diff : diff;
     });
+
+    if (dietarySettings?.avoidVeganOnly)
+      result = result.filter((r) => !!r.isVegan);
+    else if (dietarySettings?.avoidVegetarianOnly)
+      result = result.filter((r) => !!r.isVegetarian);
+    if (dietarySettings?.avoidAllergens.length) {
+      result = result.filter(
+        (r) =>
+          !(r.allergens ?? []).some((a) =>
+            dietarySettings.avoidAllergens.includes(a),
+          ),
+      );
+    }
+
     return result;
   }, [
     recipes,

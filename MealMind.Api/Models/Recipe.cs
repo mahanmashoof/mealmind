@@ -16,5 +16,8 @@ namespace MealMind.Api.Models
         public List<Ingredient> Ingredients { get; set; } = [];
         public string UserId { get; set; } = string.Empty;
         public int? CookingTimeMinutes { get; set; }
+        public bool IsVegetarian { get; set; }
+        public bool IsVegan { get; set; }
+        public List<string> Allergens { get; set; } = [];
     }
 }

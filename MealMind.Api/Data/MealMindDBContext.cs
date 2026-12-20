@@ -7,7 +7,6 @@ namespace MealMind.Api.Data
     public class MealMindDBContext : IdentityDbContext<ApplicationUser>
     {
         public MealMindDBContext(DbContextOptions<MealMindDBContext> options) : base(options) { }
-        public DbSet<Recipe> Recipes => Set<Recipe>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder); // required for Identity's own tables
@@ -34,11 +33,29 @@ namespace MealMind.Api.Data
             .HasMany(s => s.Items)
             .WithOne(i => i.ShoppingList)
             .HasForeignKey(i => i.ShoppingListId);
+
+            modelBuilder.Entity<Recipe>()
+            .Property(r => r.Allergens)
+            .HasConversion(
+                v => System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions?)null),
+                v => string.IsNullOrWhiteSpace(v)
+                    ? new List<string>()
+                    : System.Text.Json.JsonSerializer.Deserialize<List<string>>(v, (System.Text.Json.JsonSerializerOptions?)null) ?? new List<string>()
+            );
+
+            modelBuilder.Entity<UserSettings>()
+            .Property(s => s.AvoidAllergens)
+            .HasConversion(
+                v => System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions?)null),
+                v => System.Text.Json.JsonSerializer.Deserialize<List<string>>(v, (System.Text.Json.JsonSerializerOptions?)null) ?? new List<string>()
+            );
         }
         public DbSet<WeeklyPlan> WeeklyPlans => Set<WeeklyPlan>();
         public DbSet<MealPlanEntry> MealPlanEntries => Set<MealPlanEntry>();
         public DbSet<AllowedUser> AllowedUsers => Set<AllowedUser>();
         public DbSet<ShoppingList> ShoppingLists => Set<ShoppingList>();
         public DbSet<ShoppingListItem> ShoppingListItems => Set<ShoppingListItem>();
+        public DbSet<Recipe> Recipes => Set<Recipe>();
+        public DbSet<UserSettings> UserSettings => Set<UserSettings>();
     }
 }

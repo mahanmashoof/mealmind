@@ -12,7 +12,8 @@
     "newManually": "Add manually",
     "newFromPhoto": "Import from photo",
     "newWithAi": "Generate with AI",
-    "newFromUrl": "Import from URL"
+    "newFromUrl": "Import from URL",
+    "settings": "Settings"
   },
   "home": {
     "title": "Recipes",
@@ -139,7 +140,7 @@
     "cancel": "Cancel",
     "goToPlan": "Go to weekly plan"
   },
-    "fridge": {
+  "fridge": {
     "title": "What's in your fridge?",
     "instructions": "Take a photo of your fridge or pantry, and we'll find recipes you can make.",
     "identifyButton": "Identify ingredients",
@@ -162,5 +163,25 @@
     "importing": "Reading page...",
     "importButton": "Import",
     "errorImport": "Couldn't import a recipe from that link. The site may block automated requests or need JavaScript to load its content."
-  }
+  },
+  "settings": {
+    "title": "Settings",
+    "loading": "Loading...",
+    "defaultPortions": "Default portions for planned meals",
+    "shoppingDay": "Shopping day",
+    "prepDay": "Preparation day",
+    "none": "None",
+    "dietaryPreference": "Dietary preference",
+    "vegetarianOnly": "Show vegetarian recipes only",
+    "veganOnly": "Show vegan recipes only",
+    "avoidAllergens": "Avoid recipes containing",
+    "allergen_nuts": "Nuts",
+    "allergen_gluten": "Gluten",
+    "allergen_dairy": "Dairy",
+    "allergen_shellfish": "Shellfish",
+    "allergen_eggs": "Eggs",
+    "allergen_soy": "Soy",
+    "save": "Save",
+    "saved": "Saved!"
+}
 }

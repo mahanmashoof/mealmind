@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { getMyPlan, setPlanActive } from "@/lib/api/plans";
 import PrepPlanButton from "./PrepPlanButton";
 import PlanCellInput from "./PlanCellInput";
-import RemoveEntryButton from "./RemoveEntryButton";
 import { Recipe } from "@/types/recipe";
 import { WeeklyPlan } from "@/types/plan";
 import { Coffee, Sun, Moon, Cookie } from "lucide-react";

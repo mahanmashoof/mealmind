@@ -96,7 +96,7 @@ builder.Services.Configure<HostOptions>(options =>
 
 builder.Services.AddScoped<IShoppingListService, ShoppingListService>();
 builder.Services.AddScoped<IFridgeService, FridgeService>();
-
+builder.Services.AddScoped<ISettingsService, SettingsService>();
 
 var firebaseJson = builder.Configuration["Firebase:ServiceAccountJson"]!;
 

@@ -143,11 +143,21 @@ namespace MealMind.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Allergens")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int?>("CookingTimeMinutes")
                         .HasColumnType("integer");
 
                     b.Property<string>("ImageUrl")
                         .HasColumnType("text");
+
+                    b.Property<bool>("IsVegan")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsVegetarian")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -220,6 +230,42 @@ namespace MealMind.Api.Migrations
                     b.HasIndex("ShoppingListId");
 
                     b.ToTable("ShoppingListItems");
+                });
+
+            modelBuilder.Entity("MealMind.Api.Models.UserSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AvoidAllergens")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("AvoidVeganOnly")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("AvoidVegetarianOnly")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("DefaultPortions")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("PrepDay")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("ShoppingDay")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserSettings");
                 });
 
             modelBuilder.Entity("MealMind.Api.Models.WeeklyPlan", b =>

@@ -16,6 +16,7 @@ import {
   Pencil,
   ImageUp,
   Link as LinkIcon,
+  Settings,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { useTheme } from "@/lib/theme-context";
@@ -63,6 +64,11 @@ export default function NavHeader() {
           {token && (
             <Link href="/shoppinglist" className="flex items-center gap-1">
               <ShoppingCart size={16} /> {t("shoppingList")}
+            </Link>
+          )}
+          {token && (
+            <Link href="/settings" className="flex items-center gap-1">
+              <Settings size={16} /> {t("settings")}
             </Link>
           )}
           <button onClick={toggle} aria-label="Toggle dark mode">

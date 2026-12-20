@@ -161,30 +161,57 @@ public class RecipeService : IRecipeService
         var missingCalories = recipe.Nutrition is null || recipe.Nutrition.Calories <= 0;
         var missingProtein = recipe.Nutrition is null || recipe.Nutrition.ProteinGrams <= 0;
         var missingTime = recipe.CookingTimeMinutes is null || recipe.CookingTimeMinutes <= 0;
+        var missingDietaryTags = !recipe.IsVegetarian && !recipe.IsVegan && recipe.Allergens.Count == 0;
 
-        if (!missingCalories && !missingProtein && !missingTime) return;
+        if (!missingCalories && !missingProtein && !missingTime && !missingDietaryTags) return;
 
         var ingredientList = string.Join(", ", recipe.Ingredients.Select(i => $"{i.Quantity} {i.Unit} {i.Name}"));
         var stepsList = string.Join(" ", recipe.Steps);
 
-        var schemaExample = new { calories = 0, proteinGrams = 0, cookingTimeMinutes = 0 };
+        var schemaExample = new
+        {
+            calories = 0,
+            proteinGrams = 0,
+            cookingTimeMinutes = 0,
+            isVegetarian = false,
+            isVegan = false,
+            allergens = new[] { "string" }
+        };
         var schemaJson = System.Text.Json.JsonSerializer.Serialize(schemaExample);
 
         var prompt =
-            $"Estimate reasonable values for this recipe: \"{recipe.Name}\". " +
+            $"Analyze this recipe: \"{recipe.Name}\". " +
             $"Ingredients: {ingredientList}. Steps: {stepsList}. " +
+            "Estimate reasonable nutrition/time values if asked for, and determine: is it vegetarian (no meat/fish)? Is it vegan (no animal products at all)? " +
+            "Which of these common allergens does it clearly contain, if any: nuts, gluten, dairy, shellfish, eggs, soy? List only ones clearly present. " +
             $"Respond ONLY with JSON matching this exact shape: {schemaJson}";
 
         var json = await _aiClient.GetJsonCompletionAsync(prompt);
-        var estimate = System.Text.Json.JsonSerializer.Deserialize<NutritionEstimate>(json,
+        var estimate = System.Text.Json.JsonSerializer.Deserialize<FullEstimate>(json,
             new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
-        if (estimate is null) return; // fail silently — better an incomplete recipe than a blocked save
+        if (estimate is null) return;
 
         recipe.Nutrition ??= new NutritionInfo();
         if (missingCalories) recipe.Nutrition.Calories = estimate.Calories;
         if (missingProtein) recipe.Nutrition.ProteinGrams = estimate.ProteinGrams;
         if (missingTime) recipe.CookingTimeMinutes = estimate.CookingTimeMinutes;
+        if (missingDietaryTags)
+        {
+            recipe.IsVegetarian = estimate.IsVegetarian;
+            recipe.IsVegan = estimate.IsVegan;
+            recipe.Allergens = estimate.Allergens;
+        }
+    }
+
+    private class FullEstimate
+    {
+        public int Calories { get; set; }
+        public double ProteinGrams { get; set; }
+        public int CookingTimeMinutes { get; set; }
+        public bool IsVegetarian { get; set; }
+        public bool IsVegan { get; set; }
+        public List<string> Allergens { get; set; } = new();
     }
 
     public async Task<Recipe> CreateFromUrlAsync(string url, string userId)
@@ -249,12 +276,5 @@ public class RecipeService : IRecipeService
         _context.Recipes.Add(recipe);
         await _context.SaveChangesAsync();
         return recipe;
-    }
-
-    private class NutritionEstimate
-    {
-        public int Calories { get; set; }
-        public double ProteinGrams { get; set; }
-        public int CookingTimeMinutes { get; set; }
     }
 }
