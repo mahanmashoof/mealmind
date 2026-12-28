@@ -138,7 +138,9 @@
     "confirmGenerate": "Isso substituirá sua lista de compras atual.",
     "yes": "Sim",
     "cancel": "Cancelar",
-    "goToPlan": "Ir para o plano semanal"
+    "goToPlan": "Ir para o plano semanal",
+    "staleWarning": "O plano mudou desde que esta lista foi gerada.",
+    "regenerate": "Gerar novamente"
   },
   "fridge": {
     "title": "O que tem na sua geladeira?",

@@ -4,23 +4,35 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { useTranslations } from "next-intl";
 import {
+  generateShoppingList,
   getMyShoppingList,
   updateShoppingListItem,
 } from "@/lib/api/shoppingList";
 import { ShoppingList, ShoppingListItem } from "@/types/shoppingList";
 import Link from "next/link";
 import { buttonPrimary } from "@/lib/styles";
+import { getMyPlan } from "@/lib/api/plans";
 
 export default function ShoppingListPage() {
   const { authFetch } = useAuth();
   const t = useTranslations("shoppingList");
   const [list, setList] = useState<ShoppingList | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isStale, setIsStale] = useState(false);
 
   async function refresh() {
     const l = await getMyShoppingList(authFetch);
     setList(l);
+    if (l) {
+      const plan = await getMyPlan(authFetch);
+      setIsStale(new Date(plan.lastModifiedAt) > new Date(l.createdAt));
+    }
     setLoading(false);
+  }
+
+  async function regenerate() {
+    await generateShoppingList(authFetch);
+    refresh();
   }
 
   useEffect(() => {
@@ -46,6 +58,17 @@ export default function ShoppingListPage() {
       <h1 className="font-display uppercase text-2xl text-ink tracking-wide mb-4">
         {t("title")}
       </h1>
+      {isStale && (
+        <div className="bg-butter/20 border border-butter text-sm rounded px-3 py-2 mb-3 flex items-center justify-between">
+          <span>{t("staleWarning")}</span>
+          <button
+            onClick={regenerate}
+            className="text-basil font-medium whitespace-nowrap ml-2 cursor-pointer"
+          >
+            {t("regenerate")}
+          </button>
+        </div>
+      )}
       {!list || list.items.length === 0 ? (
         <div className="text-center py-10">
           <p className="text-ink/60 mb-4">{t("empty")}</p>

@@ -106,6 +106,7 @@ public class WeeklyPlanService : IWeeklyPlanService
             _context.MealPlanEntries.Add(existingEntry);
         }
 
+        plan.LastModifiedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
         return existingEntry;
     }
@@ -121,6 +122,7 @@ public class WeeklyPlanService : IWeeklyPlanService
         if (entry is null) return PlanOpResult.NotFound;
 
         _context.MealPlanEntries.Remove(entry);
+        plan.LastModifiedAt = DateTime.UtcNow;
         await _context.SaveChangesAsync();
         return PlanOpResult.Success;
     }
@@ -136,6 +138,11 @@ public class WeeklyPlanService : IWeeklyPlanService
         {
             plan = new WeeklyPlan { UserId = userId, IsActive = true };
             _context.WeeklyPlans.Add(plan);
+            await _context.SaveChangesAsync();
+        }
+        else if (plan.LastModifiedAt == default)
+        {
+            plan.LastModifiedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync();
         }
 

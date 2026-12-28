@@ -138,7 +138,9 @@
     "confirmGenerate": "Detta ersätter din nuvarande inköpslista.",
     "yes": "Ja",
     "cancel": "Avbryt",
-    "goToPlan": "Ga till veckans plan"
+    "goToPlan": "Ga till veckans plan",
+    "staleWarning": "Planen har ändrats sedan listan skapades.",
+    "regenerate": "Skapa om"
   },
   "fridge": {
     "title": "Vad finns i ditt kylskåp?",

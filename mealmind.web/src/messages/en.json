@@ -138,7 +138,9 @@
     "confirmGenerate": "This replaces your current shopping list.",
     "yes": "Yes",
     "cancel": "Cancel",
-    "goToPlan": "Go to weekly plan"
+    "goToPlan": "Go to weekly plan",
+    "staleWarning": "Plan changed since this list was generated.",
+    "regenerate": "Regenerate"
   },
   "fridge": {
     "title": "What's in your fridge?",

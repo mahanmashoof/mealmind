@@ -7,4 +7,5 @@ public class WeeklyPlan
     public string UserId { get; set; } = string.Empty;
     public List<MealPlanEntry> Entries { get; set; } = [];
     public bool IsActive { get; set; } = true;
+    public DateTime LastModifiedAt { get; set; } = DateTime.UtcNow;
 }

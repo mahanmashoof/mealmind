@@ -12,4 +12,5 @@ export interface WeeklyPlan {
   weekStartDate: string;
   isActive: boolean;
   entries: MealPlanEntry[];
+  lastModifiedAt: string;
 }
