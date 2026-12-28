@@ -78,30 +78,34 @@ export default function ShoppingListPage() {
         </div>
       ) : (
         <ul className="flex flex-col gap-2">
-          {list.items.map((item) => (
-            <li
-              key={item.id}
-              className="flex items-center gap-2 bg-surface border border-stone rounded p-2"
-            >
-              <input
-                type="checkbox"
-                checked={item.isChecked}
-                onChange={() => toggleChecked(item)}
-              />
-              <span
-                className={`flex-1 text-sm truncate min-w-0 ${item.isChecked ? "line-through text-ink/40" : ""}`}
+          {[...list.items]
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map((item) => (
+              <li
+                key={item.id}
+                className="flex items-center gap-2 bg-surface border border-stone rounded p-2"
               >
-                {item.name}
-              </span>
-              <input
-                type="number"
-                value={item.quantity}
-                onChange={(e) => updateQty(item, Number(e.target.value))}
-                className="w-16 text-xs border border-stone rounded px-1 py-1 bg-surface shrink-0"
-              />
-              <span className="text-xs text-ink/60 shrink-0">{item.unit}</span>
-            </li>
-          ))}
+                <input
+                  type="checkbox"
+                  checked={item.isChecked}
+                  onChange={() => toggleChecked(item)}
+                />
+                <span
+                  className={`flex-1 text-sm truncate min-w-0 ${item.isChecked ? "line-through text-ink/40" : ""}`}
+                >
+                  {item.name}
+                </span>
+                <input
+                  type="number"
+                  value={item.quantity}
+                  onChange={(e) => updateQty(item, Number(e.target.value))}
+                  className="w-16 text-xs border border-stone rounded px-1 py-1 bg-surface shrink-0"
+                />
+                <span className="text-xs text-ink/60 shrink-0">
+                  {item.unit}
+                </span>
+              </li>
+            ))}
         </ul>
       )}
     </main>
