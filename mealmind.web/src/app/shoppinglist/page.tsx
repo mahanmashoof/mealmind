@@ -12,6 +12,10 @@ import { ShoppingList, ShoppingListItem } from "@/types/shoppingList";
 import Link from "next/link";
 import { buttonPrimary } from "@/lib/styles";
 import { getMyPlan } from "@/lib/api/plans";
+import { removeShoppingListItem } from "@/lib/api/shoppingList";
+import { Refrigerator } from "lucide-react";
+
+const FRIDGE_KEY = "mealmind_fridge_ingredients";
 
 export default function ShoppingListPage() {
   const { authFetch } = useAuth();
@@ -19,6 +23,7 @@ export default function ShoppingListPage() {
   const [list, setList] = useState<ShoppingList | null>(null);
   const [loading, setLoading] = useState(true);
   const [isStale, setIsStale] = useState(false);
+  const [fridgeIngredients, setFridgeIngredients] = useState<string[]>([]);
 
   async function refresh() {
     const l = await getMyShoppingList(authFetch);
@@ -36,6 +41,10 @@ export default function ShoppingListPage() {
   }
 
   useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(FRIDGE_KEY);
+      if (saved) setFridgeIngredients(JSON.parse(saved));
+    } catch { /* Ignore malformed local fridge data. */ }
     refresh();
   }, []);
 
@@ -48,6 +57,11 @@ export default function ShoppingListPage() {
 
   async function updateQty(item: ShoppingListItem, qty: number) {
     await updateShoppingListItem(authFetch, item.id, { quantity: qty });
+    refresh();
+  }
+
+  async function removeFromList(item: ShoppingListItem) {
+    await removeShoppingListItem(authFetch, item.id);
     refresh();
   }
 
@@ -81,6 +95,13 @@ export default function ShoppingListPage() {
           {[...list.items]
             .sort((a, b) => a.name.localeCompare(b.name))
             .map((item) => (
+              (() => {
+                const inFridge = fridgeIngredients.some((ingredient) => {
+                  const have = ingredient.trim().toLocaleLowerCase();
+                  const needed = item.name.trim().toLocaleLowerCase();
+                  return have === needed || have.includes(needed) || needed.includes(have);
+                });
+                return (
               <li
                 key={item.id}
                 className="flex items-center gap-2 bg-surface border border-stone rounded p-2"
@@ -104,7 +125,14 @@ export default function ShoppingListPage() {
                 <span className="text-xs text-ink/60 shrink-0">
                   {item.unit}
                 </span>
+                {inFridge && (
+                  <button type="button" onClick={() => removeFromList(item)} title={t("removeInFridge")} aria-label={t("removeInFridge")} className="text-basil hover:text-ink shrink-0">
+                    <Refrigerator size={18} />
+                  </button>
+                )}
               </li>
+                );
+              })()
             ))}
         </ul>
       )}

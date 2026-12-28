@@ -9,6 +9,7 @@ public interface IShoppingListService
     Task<ShoppingList?> GetMineAsync(string userId);
     Task<ShoppingList> GenerateAsync(string userId);
     Task<bool> UpdateItemAsync(int itemId, string userId, double? quantity, bool? isChecked);
+    Task<bool> RemoveItemAsync(int itemId, string userId);
 }
 
 public class ShoppingListService : IShoppingListService
@@ -79,6 +80,15 @@ public class ShoppingListService : IShoppingListService
 
         if (quantity.HasValue) item.Quantity = quantity.Value;
         if (isChecked.HasValue) item.IsChecked = isChecked.Value;
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> RemoveItemAsync(int itemId, string userId)
+    {
+        var item = await _context.ShoppingListItems.Include(i => i.ShoppingList).FirstOrDefaultAsync(i => i.Id == itemId);
+        if (item is null || item.ShoppingList?.UserId != userId) return false;
+        _context.ShoppingListItems.Remove(item);
         await _context.SaveChangesAsync();
         return true;
     }

@@ -39,4 +39,11 @@ public class ShoppingListController : ControllerBase
         var success = await _service.UpdateItemAsync(id, CurrentUserId, request.Quantity, request.IsChecked);
         return success ? NoContent() : NotFound();
     }
+
+    [HttpDelete("items/{id}")]
+    public async Task<IActionResult> RemoveItem(int id)
+    {
+        var success = await _service.RemoveItemAsync(id, CurrentUserId);
+        return success ? NoContent() : NotFound();
+    }
 }

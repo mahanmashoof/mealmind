@@ -28,3 +28,7 @@ export function updateShoppingListItem(
     body: JSON.stringify(data),
   });
 }
+
+export function removeShoppingListItem(authFetch: Fetcher, itemId: number) {
+  return authFetch<void>(`/shoppinglist/items/${itemId}`, { method: "DELETE" });
+}
