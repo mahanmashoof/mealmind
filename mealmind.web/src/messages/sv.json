@@ -131,6 +131,7 @@
     "markRead": "Markera som läst"
   },
   "shoppingList": {
+    "removeInFridge": "Ta bort varan som redan finns i kylskåpet",
     "title": "Inköpslista",
     "loading": "Laddar...",
     "empty": "Ingen inköpslista än — skapa en från din veckoplan.",

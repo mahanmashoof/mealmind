@@ -131,6 +131,7 @@
     "markRead": "Mark read"
   },
   "shoppingList": {
+    "removeInFridge": "Remove item already in fridge",
     "title": "Shopping List",
     "loading": "Loading...",
     "empty": "No shopping list yet — generate one from your weekly plan.",

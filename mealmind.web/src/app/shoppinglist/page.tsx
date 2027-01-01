@@ -17,6 +17,10 @@ import { Refrigerator } from "lucide-react";
 
 const FRIDGE_KEY = "mealmind_fridge_ingredients";
 
+function normalizeIngredientName(name: string) {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
 export default function ShoppingListPage() {
   const { authFetch } = useAuth();
   const t = useTranslations("shoppingList");
@@ -44,7 +48,9 @@ export default function ShoppingListPage() {
     try {
       const saved = sessionStorage.getItem(FRIDGE_KEY);
       if (saved) setFridgeIngredients(JSON.parse(saved));
-    } catch { /* Ignore malformed local fridge data. */ }
+    } catch {
+      /* Ignore malformed local fridge data. */
+    }
     refresh();
   }, []);
 
@@ -94,46 +100,54 @@ export default function ShoppingListPage() {
         <ul className="flex flex-col gap-2">
           {[...list.items]
             .sort((a, b) => a.name.localeCompare(b.name))
-            .map((item) => (
+            .map((item) =>
               (() => {
-                const inFridge = fridgeIngredients.some((ingredient) => {
-                  const have = ingredient.trim().toLocaleLowerCase();
-                  const needed = item.name.trim().toLocaleLowerCase();
-                  return have === needed || have.includes(needed) || needed.includes(have);
-                });
+                const needed = normalizeIngredientName(item.name);
+                const inFridge =
+                  needed.length > 0 &&
+                  fridgeIngredients.some(
+                    (ingredient) =>
+                      normalizeIngredientName(ingredient) === needed,
+                  );
                 return (
-              <li
-                key={item.id}
-                className="flex items-center gap-2 bg-surface border border-stone rounded p-2"
-              >
-                <input
-                  type="checkbox"
-                  checked={item.isChecked}
-                  onChange={() => toggleChecked(item)}
-                />
-                <span
-                  className={`flex-1 text-sm truncate min-w-0 ${item.isChecked ? "line-through text-ink/40" : ""}`}
-                >
-                  {item.name}
-                </span>
-                <input
-                  type="number"
-                  value={item.quantity}
-                  onChange={(e) => updateQty(item, Number(e.target.value))}
-                  className="w-16 text-xs border border-stone rounded px-1 py-1 bg-surface shrink-0"
-                />
-                <span className="text-xs text-ink/60 shrink-0">
-                  {item.unit}
-                </span>
-                {inFridge && (
-                  <button type="button" onClick={() => removeFromList(item)} title={t("removeInFridge")} aria-label={t("removeInFridge")} className="text-basil hover:text-ink shrink-0">
-                    <Refrigerator size={18} />
-                  </button>
-                )}
-              </li>
+                  <li
+                    key={item.id}
+                    className="flex items-center gap-2 bg-surface border border-stone rounded p-2"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={item.isChecked}
+                      onChange={() => toggleChecked(item)}
+                    />
+                    <span
+                      className={`flex-1 text-sm truncate min-w-0 ${item.isChecked ? "line-through text-ink/40" : ""}`}
+                    >
+                      {item.name}
+                    </span>
+                    <input
+                      type="number"
+                      value={item.quantity}
+                      onChange={(e) => updateQty(item, Number(e.target.value))}
+                      className="w-16 text-xs border border-stone rounded px-1 py-1 bg-surface shrink-0"
+                    />
+                    <span className="text-xs text-ink/60 shrink-0">
+                      {item.unit}
+                    </span>
+                    {inFridge && (
+                      <button
+                        type="button"
+                        onClick={() => removeFromList(item)}
+                        title={t("removeInFridge")}
+                        aria-label={t("removeInFridge")}
+                        className="text-basil hover:text-ink shrink-0 cursor-pointer"
+                      >
+                        <Refrigerator size={18} />
+                      </button>
+                    )}
+                  </li>
                 );
-              })()
-            ))}
+              })(),
+            )}
         </ul>
       )}
     </main>

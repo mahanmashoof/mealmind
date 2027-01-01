@@ -131,6 +131,7 @@
     "markRead": "Marcar como lido"
   },
   "shoppingList": {
+    "removeInFridge": "Remover item que já está na geladeira",
     "title": "Lista de Compras",
     "loading": "Carregando...",
     "empty": "Ainda sem lista de compras — gere uma a partir do seu plano semanal.",

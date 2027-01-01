@@ -93,6 +93,7 @@ export default function PlanCellInput({
               <li key={r.id}>
                 <button
                   type="button"
+                  title={r.name}
                   onMouseDown={() => pick(r)}
                   className="w-full text-left text-xs px-2 py-1 hover:bg-basil hover:text-parchment truncate block"
                 >

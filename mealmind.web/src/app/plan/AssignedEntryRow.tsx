@@ -42,7 +42,7 @@ export default function AssignedEntryRow({
 
   return (
     <div className="flex items-center gap-1 bg-surface border border-stone rounded px-1 py-1 max-w-full">
-      <span className="text-sm truncate min-w-0 flex-1">
+      <span title={entry.recipe?.name} className="text-sm truncate min-w-0 flex-1">
         {entry.recipe?.name}
       </span>
       <button
